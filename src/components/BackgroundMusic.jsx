@@ -1,6 +1,11 @@
 
 import { useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX, Music2 } from "lucide-react";
+import {
+  Volume2,
+  VolumeX,
+  Music2,
+} from "lucide-react";
+
 import "./BackgroundMusic.css";
 
 function BackgroundMusic() {
@@ -12,33 +17,86 @@ function BackgroundMusic() {
 
     if (!audio) return;
 
-    audio.volume = 0.5;
+    audio.volume = 0.35;
 
-    const startMusic = async () => {
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+    const handleEnded = () => setIsPlaying(false);
+
+    audio.addEventListener("play", handlePlay);
+    audio.addEventListener("pause", handlePause);
+    audio.addEventListener("ended", handleEnded);
+
+    const tryPlay = async () => {
       try {
         await audio.play();
-        setIsPlaying(true);
-      } catch (error) {
+      } catch {
         setIsPlaying(false);
       }
     };
 
+    // Attempt autoplay
+    tryPlay();
+
+    // Browser autoplay fallback
     const startOnInteraction = () => {
-      startMusic();
-      window.removeEventListener("pointerdown", startOnInteraction);
-      window.removeEventListener("keydown", startOnInteraction);
+      if (audio.paused) {
+        tryPlay();
+      }
+
+      window.removeEventListener(
+        "pointerdown",
+        startOnInteraction
+      );
+
+      window.removeEventListener(
+        "keydown",
+        startOnInteraction
+      );
+
+      window.removeEventListener(
+        "touchstart",
+        startOnInteraction
+      );
     };
 
-    // Try automatic playback when website opens
-    startMusic();
+    window.addEventListener(
+      "pointerdown",
+      startOnInteraction,
+      { once: true }
+    );
 
-    // Browser autoplay blocked? Start on first user interaction
-    window.addEventListener("pointerdown", startOnInteraction);
-    window.addEventListener("keydown", startOnInteraction);
+    window.addEventListener(
+      "keydown",
+      startOnInteraction,
+      { once: true }
+    );
+
+    window.addEventListener(
+      "touchstart",
+      startOnInteraction,
+      { once: true, passive: true }
+    );
 
     return () => {
-      window.removeEventListener("pointerdown", startOnInteraction);
-      window.removeEventListener("keydown", startOnInteraction);
+      audio.removeEventListener("play", handlePlay);
+      audio.removeEventListener("pause", handlePause);
+      audio.removeEventListener("ended", handleEnded);
+
+      window.removeEventListener(
+        "pointerdown",
+        startOnInteraction
+      );
+
+      window.removeEventListener(
+        "keydown",
+        startOnInteraction
+      );
+
+      window.removeEventListener(
+        "touchstart",
+        startOnInteraction
+      );
     };
   }, []);
 
@@ -47,16 +105,15 @@ function BackgroundMusic() {
 
     if (!audio) return;
 
-    if (isPlaying) {
+    if (!audio.paused) {
       audio.pause();
+      return;
+    }
+
+    try {
+      await audio.play();
+    } catch {
       setIsPlaying(false);
-    } else {
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch (error) {
-        setIsPlaying(false);
-      }
     }
   };
 
@@ -66,26 +123,63 @@ function BackgroundMusic() {
         ref={audioRef}
         src="/audio/king-bgm.mp3"
         loop
-        preload="auto"
+        preload="metadata"
       />
 
       <button
-        className={`bgm-button ${isPlaying ? "playing" : ""}`}
+        type="button"
+        className={`bgm-button ${
+          isPlaying ? "playing" : ""
+        }`}
         onClick={toggleMusic}
-        aria-label={isPlaying ? "Turn music off" : "Turn music on"}
-        title={isPlaying ? "Turn music off" : "Turn music on"}
+        aria-label={
+          isPlaying
+            ? "Turn background music off"
+            : "Turn background music on"
+        }
+        aria-pressed={isPlaying}
+        title={
+          isPlaying
+            ? "Turn music off"
+            : "Play KING background music"
+        }
       >
-        {isPlaying ? (
-          <Volume2 size={20} />
-        ) : (
-          <VolumeX size={20} />
-        )}
+        {/* OUTER RING */}
 
-        <span>{isPlaying ? "BGM ON" : "PLAY BGM"}</span>
+        <span className="bgm-ring" />
 
-        {isPlaying && (
-          <Music2 size={15} className="music-note" />
-        )}
+        {/* ICON */}
+
+        <span className="bgm-icon">
+          {isPlaying ? (
+            <Volume2 size={19} strokeWidth={1.7} />
+          ) : (
+            <VolumeX size={19} strokeWidth={1.7} />
+          )}
+        </span>
+
+        {/* LABEL */}
+
+        <span className="bgm-label">
+          {isPlaying ? "SOUND ON" : "SOUND OFF"}
+        </span>
+
+        {/* MUSIC INDICATOR */}
+
+        <span className="bgm-equalizer">
+          <span />
+          <span />
+          <span />
+          <span />
+        </span>
+
+        {/* MUSIC SYMBOL */}
+
+        <Music2
+          size={13}
+          className="bgm-music-symbol"
+        />
+
       </button>
     </>
   );

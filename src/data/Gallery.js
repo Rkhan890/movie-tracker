@@ -42,6 +42,7 @@ const galleryImages = [
     wallpaperType: "DESKTOP",
     image: "/gallery/king-6.jpg",
   },
+
 ];
 
 export default galleryImages;

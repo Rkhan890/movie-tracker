@@ -8,24 +8,26 @@ function Atmosphere() {
       Array.from({ length: 100 }, (_, i) => ({
         id: i,
         left: Math.random() * 100,
-        duration: 9 + Math.random() * 16,
+        duration: 10 + Math.random() * 18,
         delay: Math.random() * 25,
-        size: 1 + Math.random() * 4,
-        opacity: 0.25 + Math.random() * 0.65,
+        size: 1 + Math.random() * 3.5,
+        opacity: 0.2 + Math.random() * 0.6,
         drift: Math.random() * 140 - 70,
-        blur: Math.random() * 1.5,
-        sway: 2 + Math.random() * 5,
+        blur: Math.random() * 1.4,
+        sway: 3 + Math.random() * 5,
       })),
     []
   );
 
   const redParticles = useMemo(
     () =>
-      Array.from({ length: 12 }, (_, i) => ({
+      Array.from({ length: 16 }, (_, i) => ({
         id: i,
         left: Math.random() * 100,
-        duration: 8 + Math.random() * 10,
-        delay: Math.random() * 8,
+        duration: 9 + Math.random() * 13,
+        delay: Math.random() * 15,
+        size: 1.5 + Math.random() * 2.5,
+        drift: Math.random() * 80 - 40,
       })),
     []
   );
@@ -38,7 +40,7 @@ function Atmosphere() {
       { symbol: "♣", name: "clubs" },
     ];
 
-    return Array.from({ length: 20 }, (_, i) => {
+    return Array.from({ length: 18 }, (_, i) => {
       const suit = suits[i % suits.length];
 
       return {
@@ -47,20 +49,38 @@ function Atmosphere() {
         suit: suit.symbol,
         suitName: suit.name,
         left: (i * 37.7) % 100,
-        duration: 18 + Math.random() * 18,
+        duration: 20 + Math.random() * 22,
         delay: Math.random() * 30,
-        size: 0.65 + Math.random() * 0.4,
+        size: 0.65 + Math.random() * 0.45,
         rotation: Math.random() * 50 - 25,
-        drift: Math.random() * 140 - 70,
+        drift: Math.random() * 160 - 80,
+        opacity: 0.2 + Math.random() * 0.25,
       };
     });
   }, []);
 
   return (
     <div className="atmosphere" aria-hidden="true">
-      <div className="ice-glow ice-glow-one"></div>
-      <div className="ice-glow ice-glow-two"></div>
-      <div className="blood-glow"></div>
+      {/* CINEMATIC BASE */}
+      <div className="atmosphere-base" />
+
+      {/* ICE / BLUE AMBIENCE */}
+      <div className="ice-glow ice-glow-one" />
+      <div className="ice-glow ice-glow-two" />
+
+      {/* KING RED AMBIENCE */}
+      <div className="blood-glow blood-glow-one" />
+      <div className="blood-glow blood-glow-two" />
+
+      {/* LIGHT BEAM */}
+      <div className="atmosphere-light" />
+
+      {/* ATMOSPHERIC HAZE */}
+      <div className="atmosphere-haze atmosphere-haze-one" />
+      <div className="atmosphere-haze atmosphere-haze-two" />
+
+      {/* CINEMATIC VIGNETTE */}
+      <div className="atmosphere-vignette" />
 
       {/* REALISTIC SNOWFALL */}
       <div className="snow-container">
@@ -83,7 +103,7 @@ function Atmosphere() {
         ))}
       </div>
 
-      {/* RED PARTICLES */}
+      {/* RED FLOATING PARTICLES */}
       <div className="red-particle-container">
         {redParticles.map((particle) => (
           <span
@@ -91,8 +111,11 @@ function Atmosphere() {
             className="red-particle"
             style={{
               left: `${particle.left}%`,
+              width: `${particle.size}px`,
+              height: `${particle.size}px`,
               animationDuration: `${particle.duration}s`,
               animationDelay: `-${particle.delay}s`,
+              "--particle-drift": `${particle.drift}px`,
             }}
           />
         ))}
@@ -111,6 +134,7 @@ function Atmosphere() {
               "--card-size": card.size,
               "--card-rotation": `${card.rotation}deg`,
               "--card-drift": `${card.drift}px`,
+              "--card-opacity": card.opacity,
             }}
           >
             <div className="falling-card-inner">
@@ -133,6 +157,9 @@ function Atmosphere() {
           </div>
         ))}
       </div>
+
+      {/* SUBTLE FILM GRAIN */}
+      <div className="atmosphere-grain" />
     </div>
   );
 }

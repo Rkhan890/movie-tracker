@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import "./ScrollProgress.css";
 
@@ -12,7 +11,9 @@ export default function ScrollProgress() {
       cancelAnimationFrame(animationFrame);
 
       animationFrame = requestAnimationFrame(() => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const scrollTop =
+          window.scrollY || document.documentElement.scrollTop;
+
         const scrollHeight =
           document.documentElement.scrollHeight - window.innerHeight;
 

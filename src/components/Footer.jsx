@@ -13,9 +13,11 @@ import {
   Building2,
   Play,
   Gamepad2,
+  Sparkles,
 } from "lucide-react";
 
 import { FaInstagram, FaYoutube } from "react-icons/fa";
+
 import "./Footer.css";
 
 const links = [
@@ -61,13 +63,16 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 25 },
+  hidden: {
+    opacity: 0,
+    y: 25,
+  },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
       duration: 0.7,
-      ease: "easeOut",
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 };
@@ -82,6 +87,9 @@ export default function Footer() {
 
   return (
     <footer className="king-footer">
+
+      {/* BACKGROUND ATMOSPHERE */}
+
       <div className="footer-glow" />
       <div className="footer-red-glow" />
 
@@ -98,8 +106,9 @@ export default function Footer() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
         >
+
           {/* BRAND */}
 
           <motion.div
@@ -126,6 +135,7 @@ export default function Footer() {
             </p>
 
             <div className="footer-socials">
+
               <a
                 href="https://www.instagram.com/iamsrk/"
                 target="_blank"
@@ -134,6 +144,7 @@ export default function Footer() {
               >
                 <FaInstagram size={19} />
                 <span>Instagram</span>
+                <ArrowUpRight size={13} />
               </a>
 
               <a
@@ -144,7 +155,9 @@ export default function Footer() {
               >
                 <FaYoutube size={19} />
                 <span>YouTube</span>
+                <ArrowUpRight size={13} />
               </a>
+
             </div>
           </motion.div>
 
@@ -160,9 +173,14 @@ export default function Footer() {
             </h3>
 
             <div className="footer-nav-links">
-              {links.map(([label, href]) => (
+              {links.map(([label, href], index) => (
                 <a href={href} key={href}>
+                  <span className="footer-nav-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
                   <span>{label}</span>
+
                   <ArrowUpRight size={14} />
                 </a>
               ))}
@@ -174,6 +192,7 @@ export default function Footer() {
           <motion.div
             className="footer-release"
             variants={itemVariants}
+            whileHover={{ y: -6 }}
           >
             <div className="release-card-top">
               <span className="release-status">
@@ -203,6 +222,7 @@ export default function Footer() {
               <Crown size={18} />
             </div>
           </motion.div>
+
         </motion.div>
 
         {/* ABOUT THE FILM */}
@@ -211,12 +231,15 @@ export default function Footer() {
           className="footer-film"
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8 }}
         >
+
           <div className="footer-film-heading">
+
             <div>
               <span className="footer-section-kicker">
+                <Sparkles size={13} />
                 A NEW SHAH RUKH KHAN EXPERIENCE
               </span>
 
@@ -228,6 +251,7 @@ export default function Footer() {
             <div className="footer-film-icon">
               <Film size={27} />
             </div>
+
           </div>
 
           <p className="footer-film-description">
@@ -267,9 +291,12 @@ export default function Footer() {
           </div>
 
           <div className="footer-film-bottom">
+
             <div className="footer-film-tagline">
               <Crown size={17} />
-              <span>REMEMBER, THERE IS ONLY ONE KING.</span>
+              <span>
+                REMEMBER, THERE IS ONLY ONE KING.
+              </span>
             </div>
 
             <a
@@ -279,10 +306,14 @@ export default function Footer() {
               className="footer-film-button"
             >
               <Play size={15} fill="currentColor" />
+
               WATCH TITLE REVEAL
+
               <ArrowUpRight size={15} />
             </a>
+
           </div>
+
         </motion.div>
 
         {/* GAME ZONE PROMOTION */}
@@ -297,13 +328,16 @@ export default function Footer() {
           whileHover={{ y: -5 }}
           whileTap={{ scale: 0.99 }}
         >
+
           <div className="footer-game-icon">
             <Gamepad2 size={27} />
           </div>
 
           <div className="footer-game-content">
             <span>TEST YOUR SRK KNOWLEDGE</span>
+
             <h3>ENTER THE KING GAME ZONE</h3>
+
             <p>
               Play trivia, guess the movies and challenge yourself.
             </p>
@@ -312,11 +346,13 @@ export default function Footer() {
           <div className="footer-game-arrow">
             <ArrowUpRight size={23} />
           </div>
+
         </motion.a>
 
         {/* FOOTER BOTTOM */}
 
         <div className="footer-bottom">
+
           <p>
             © {new Date().getFullYear()} KING FAN TRACKER.
 
@@ -339,6 +375,7 @@ export default function Footer() {
               <ArrowUp size={16} />
             </span>
           </motion.button>
+
         </div>
 
         {/* DISCLAIMER */}

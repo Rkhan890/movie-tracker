@@ -1,173 +1,393 @@
 
+/* =========================================
+   KING ATMOSPHERE
+========================================= */
+
 .atmosphere {
   position: fixed;
   inset: 0;
   z-index: 5;
   overflow: hidden;
   pointer-events: none;
+  isolation: isolate;
 }
+
+/* BASE */
+
+.atmosphere-base {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(30, 35, 50, 0.12),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(3, 5, 10, 0.1),
+      rgba(5, 5, 9, 0.22)
+    );
+}
+
+/* =========================================
+   ICE GLOW
+========================================= */
 
 .ice-glow {
   position: absolute;
+
   width: 450px;
   height: 450px;
+
   border-radius: 50%;
-  filter: blur(130px);
-  opacity: 0.12;
+
   background: #4daed8;
-  animation: iceGlow 12s ease-in-out infinite alternate;
+
+  filter: blur(125px);
+  opacity: 0.1;
+
+  animation: iceGlow 20s ease-in-out infinite alternate;
+
+  will-change: transform;
 }
 
 .ice-glow-one {
-  top: 10%;
+  top: 5%;
   left: -200px;
 }
 
 .ice-glow-two {
-  bottom: -200px;
-  right: -150px;
-  animation-delay: -5s;
+  right: -200px;
+  bottom: -180px;
+
+  animation-delay: -9s;
+  animation-duration: 24s;
 }
+
+@keyframes iceGlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(90px, 65px, 0) scale(1.18);
+  }
+}
+
+/* =========================================
+   BLOOD / KING RED GLOW
+========================================= */
 
 .blood-glow {
   position: absolute;
-  top: 35%;
-  right: -250px;
-  width: 400px;
-  height: 400px;
-  background: rgba(190, 15, 35, 0.12);
+
   border-radius: 50%;
-  filter: blur(140px);
+
+  background: rgba(190, 15, 35, 0.18);
+
+  filter: blur(120px);
+
+  animation: bloodPulse 14s ease-in-out infinite alternate;
+
+  will-change: transform, opacity;
 }
 
-.snow-container,
-.red-particle-container {
+.blood-glow-one {
+  width: 400px;
+  height: 400px;
+
+  top: 30%;
+  right: -240px;
+
+  opacity: 0.15;
+}
+
+.blood-glow-two {
+  width: 300px;
+  height: 300px;
+
+  bottom: 15%;
+  left: -200px;
+
+  background: rgba(120, 10, 25, 0.2);
+
+  opacity: 0.1;
+  animation-delay: -7s;
+}
+
+@keyframes bloodPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.07;
+  }
+
+  100% {
+    transform: scale(1.2);
+    opacity: 0.18;
+  }
+}
+
+/* =========================================
+   CINEMATIC LIGHT
+========================================= */
+
+.atmosphere-light {
+  position: absolute;
+
+  top: -40%;
+  left: 50%;
+
+  width: 45%;
+  height: 180%;
+
+  transform: translateX(-50%) rotate(12deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(210, 220, 255, 0.015),
+    rgba(180, 20, 35, 0.025),
+    transparent
+  );
+
+  filter: blur(45px);
+
+  opacity: 0.7;
+}
+
+/* =========================================
+   ATMOSPHERIC HAZE
+========================================= */
+
+.atmosphere-haze {
+  position: absolute;
+
+  width: 650px;
+  height: 250px;
+
+  border-radius: 50%;
+
+  filter: blur(100px);
+
+  opacity: 0.035;
+
+  background: #b7c6dc;
+
+  will-change: transform;
+}
+
+.atmosphere-haze-one {
+  top: 25%;
+  left: -15%;
+
+  animation: hazeDrift 30s ease-in-out infinite alternate;
+}
+
+.atmosphere-haze-two {
+  bottom: 15%;
+  right: -20%;
+
+  background: #9d1426;
+
+  animation: hazeDrift 35s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes hazeDrift {
+  from {
+    transform: translate3d(-30px, 0, 0);
+  }
+
+  to {
+    transform: translate3d(70px, 30px, 0);
+  }
+}
+
+/* =========================================
+   VIGNETTE
+========================================= */
+
+.atmosphere-vignette {
   position: absolute;
   inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 45%,
+      rgba(0, 0, 0, 0.2) 75%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+}
+
+/* =========================================
+   SNOW
+========================================= */
+
+.snow-container {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
 }
 
 .snowflake {
   position: absolute;
   top: -15px;
+
   border-radius: 50%;
+
   background: #e8f8ff;
-  box-shadow: 0 0 8px rgba(174, 230, 255, 0.7);
+
+  box-shadow:
+    0 0 5px rgba(174, 230, 255, 0.45),
+    0 0 12px rgba(174, 230, 255, 0.18);
+
+  filter: blur(var(--snow-blur));
+
   animation: snowfall linear infinite;
+
+  will-change: transform;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -5vh, 0);
+  }
+
+  25% {
+    transform: translate3d(
+      calc(var(--snow-drift) * 0.35),
+      25vh,
+      0
+    );
+  }
+
+  50% {
+    transform: translate3d(
+      calc(var(--snow-drift) * -0.25),
+      55vh,
+      0
+    );
+  }
+
+  75% {
+    transform: translate3d(
+      calc(var(--snow-drift) * 0.5),
+      80vh,
+      0
+    );
+  }
+
+  100% {
+    transform: translate3d(
+      var(--snow-drift),
+      115vh,
+      0
+    );
+  }
+}
+
+/* =========================================
+   RED PARTICLES
+========================================= */
+
+.red-particle-container {
+  position: absolute;
+  inset: 0;
 }
 
 .red-particle {
   position: absolute;
   bottom: -15px;
-  width: 3px;
-  height: 3px;
+
   border-radius: 50%;
+
   background: #e21b35;
-  box-shadow: 0 0 12px #e21b35;
+
+  box-shadow:
+    0 0 5px rgba(226, 27, 53, 0.75),
+    0 0 12px rgba(226, 27, 53, 0.35);
+
   animation: redFloat linear infinite;
-}
 
-@keyframes snowfall {
-  0% {
-    transform: translate3d(0, -10px, 0);
-  }
-
-  50% {
-    transform: translate3d(35px, 50vh, 0);
-  }
-
-  100% {
-    transform: translate3d(-25px, 110vh, 0);
-  }
+  will-change: transform, opacity;
 }
 
 @keyframes redFloat {
   0% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(0.5);
     opacity: 0;
   }
 
-  20% {
-    opacity: 0.7;
+  15% {
+    opacity: 0.65;
   }
 
-  80% {
-    opacity: 0.5;
+  65% {
+    opacity: 0.4;
   }
 
   100% {
-    transform: translateY(-110vh);
+    transform: translate3d(
+      var(--particle-drift),
+      -110vh,
+      0
+    ) scale(1.15);
+
     opacity: 0;
   }
 }
 
-@keyframes iceGlow {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-
-  to {
-    transform: translate(100px, 50px) scale(1.3);
-  }
-}
-
-@media (max-width: 768px) {
-  .snowflake:nth-child(n + 30) {
-    display: none;
-  }
-
-  .red-particle:nth-child(n + 7) {
-    display: none;
-  }
-
-  .ice-glow {
-    width: 250px;
-    height: 250px;
-    filter: blur(90px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .snowflake,
-  .red-particle,
-  .ice-glow {
-    animation: none;
-  }
-}
-
-
 /* =========================================
-   KING FALLING PLAYING CARDS
+   KING PLAYING CARDS
 ========================================= */
 
 .king-card-container {
   position: absolute;
   inset: 0;
+
   overflow: hidden;
   pointer-events: none;
-  z-index: 2;
+
+  perspective: 900px;
 }
 
 .falling-king-card {
   position: absolute;
+
   top: -180px;
+
   width: 48px;
   height: 72px;
+
   opacity: 0;
+
   transform-origin: center;
+
   animation-name: kingCardFall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
+
   perspective: 600px;
+
   pointer-events: none;
+
+  will-change: transform, opacity;
 }
 
 .falling-card-inner {
   position: relative;
+
   width: 100%;
   height: 100%;
+
   overflow: hidden;
+
   border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 5px;
+
   background:
     radial-gradient(
       circle at 50% 45%,
@@ -180,20 +400,29 @@
       #c5c8cd 45%,
       #f0f0f0 100%
     );
+
   box-shadow:
     0 0 12px rgba(215, 25, 45, 0.2),
     0 0 25px rgba(0, 0, 0, 0.25),
     inset 0 0 12px rgba(0, 0, 0, 0.13);
+
+  transform:
+    scale(var(--card-size));
+
+  transform-origin: center;
 }
 
 /* CARD BORDER */
 
 .falling-card-inner::before {
   content: "";
+
   position: absolute;
   inset: 3px;
+
   border: 1px solid rgba(110, 10, 25, 0.45);
   border-radius: 3px;
+
   pointer-events: none;
 }
 
@@ -201,31 +430,57 @@
 
 .falling-card-inner::after {
   content: "";
+
   position: absolute;
+
   top: -60%;
   left: -100%;
+
   width: 60%;
   height: 220%;
+
   transform: rotate(25deg);
+
   background: linear-gradient(
     90deg,
     transparent,
     rgba(255, 255, 255, 0.65),
     transparent
   );
-  animation: kingCardShine 5s ease-in-out infinite;
+
+  animation: kingCardShine 6s ease-in-out infinite;
+
+  pointer-events: none;
 }
 
-/* CARD CORNERS */
+@keyframes kingCardShine {
+  0%,
+  65% {
+    left: -100%;
+  }
+
+  90%,
+  100% {
+    left: 150%;
+  }
+}
+
+/* =========================================
+   CARD CORNERS
+========================================= */
 
 .falling-card-corner {
   position: absolute;
   z-index: 2;
+
   display: flex;
   flex-direction: column;
   align-items: center;
+
   gap: 1px;
+
   color: #9d1023;
+
   font-family: Georgia, serif;
   line-height: 0.85;
 }
@@ -246,26 +501,34 @@
 .falling-card-bottom {
   right: 6px;
   bottom: 6px;
+
   transform: rotate(180deg);
 }
 
-/* CENTER DESIGN */
+/* =========================================
+   CARD CENTER
+========================================= */
 
 .falling-card-center {
   position: absolute;
   inset: 0;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   gap: 2px;
+
   color: #9c1022;
+
   font-family: Georgia, serif;
 }
 
 .falling-card-center strong {
   font-size: 22px;
   line-height: 1;
+
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
@@ -276,10 +539,13 @@
 .falling-card-crown {
   font-size: 19px;
   line-height: 1;
+
   filter: drop-shadow(0 1px 2px rgba(120, 0, 15, 0.3));
 }
 
-/* SUIT COLORS */
+/* =========================================
+   SUIT COLORS
+========================================= */
 
 .falling-king-card.hearts .falling-card-inner,
 .falling-king-card.diamonds .falling-card-inner {
@@ -309,28 +575,30 @@
   color: #17191d;
 }
 
-/* FALL ANIMATION */
+/* =========================================
+   CARD FALL
+========================================= */
 
 @keyframes kingCardFall {
   0% {
-    top: -180px;
-    opacity: 0;
     transform:
-      translate3d(0, 0, 0)
+      translate3d(0, -10vh, 0)
       rotate(var(--card-rotation))
       rotateY(0deg)
       scale(var(--card-size));
+
+    opacity: 0;
   }
 
   8% {
-    opacity: 0.8;
+    opacity: var(--card-opacity);
   }
 
   25% {
     transform:
       translate3d(
-        calc(var(--card-drift) * 0.5),
-        0,
+        calc(var(--card-drift) * 0.45),
+        28vh,
         0
       )
       rotate(calc(var(--card-rotation) + 90deg))
@@ -340,7 +608,7 @@
 
   50% {
     transform:
-      translate3d(var(--card-drift), 0, 0)
+      translate3d(var(--card-drift), 55vh, 0)
       rotate(calc(var(--card-rotation) + 180deg))
       rotateY(200deg)
       scale(var(--card-size));
@@ -350,7 +618,7 @@
     transform:
       translate3d(
         calc(var(--card-drift) * -0.5),
-        0,
+        82vh,
         0
       )
       rotate(calc(var(--card-rotation) + 270deg))
@@ -359,36 +627,68 @@
   }
 
   92% {
-    opacity: 0.7;
+    opacity: var(--card-opacity);
   }
 
   100% {
-    top: 110vh;
-    opacity: 0;
     transform:
-      translate3d(0, 0, 0)
+      translate3d(0, 115vh, 0)
       rotate(calc(var(--card-rotation) + 360deg))
       rotateY(360deg)
       scale(var(--card-size));
+
+    opacity: 0;
   }
 }
 
+/* =========================================
+   FILM GRAIN
+========================================= */
 
-/* SHINE ANIMATION */
+.atmosphere-grain {
+  position: absolute;
+  inset: 0;
 
-@keyframes kingCardShine {
-  0%, 55% {
-    left: -100%;
-  }
+  opacity: 0.035;
 
-  85%, 100% {
-    left: 150%;
-  }
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+
+  pointer-events: none;
 }
 
-/* MOBILE */
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 768px) {
+  .snowflake:nth-child(n + 36) {
+    display: none;
+  }
+
+  .red-particle:nth-child(n + 9) {
+    display: none;
+  }
+
+  .falling-king-card:nth-child(n + 11) {
+    display: none;
+  }
+
+  .ice-glow {
+    width: 270px;
+    height: 270px;
+    filter: blur(90px);
+  }
+
+  .blood-glow {
+    filter: blur(100px);
+  }
+
+  .atmosphere-haze {
+    width: 400px;
+    height: 180px;
+    filter: blur(80px);
+  }
+
   .falling-king-card {
     width: 37px;
     height: 56px;
@@ -425,12 +725,66 @@
   }
 }
 
-/* REDUCED MOTION */
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .snowflake:nth-child(n + 26) {
+    display: none;
+  }
+
+  .falling-king-card:nth-child(n + 8) {
+    display: none;
+  }
+
+  .falling-king-card {
+    width: 34px;
+    height: 51px;
+  }
+
+  .ice-glow {
+    width: 220px;
+    height: 220px;
+    filter: blur(75px);
+  }
+
+  .blood-glow {
+    filter: blur(80px);
+  }
+
+  .atmosphere-haze {
+    width: 300px;
+    height: 130px;
+    filter: blur(65px);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .red-particle,
+  .ice-glow,
+  .blood-glow,
+  .atmosphere-haze,
   .falling-king-card,
   .falling-card-inner::after {
-    animation: none;
-    display: none;
+    animation: none !important;
+  }
+
+  .falling-king-card {
+    opacity: 0.12;
+    transform: none;
+  }
+
+  .snowflake {
+    opacity: 0.2 !important;
+  }
+
+  .red-particle {
+    opacity: 0.2;
   }
 }

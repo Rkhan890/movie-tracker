@@ -28,59 +28,54 @@ import "./GameZone.css";
 
 const quizQuestions = [
   {
-    question: "What is Shah Rukh Khan's character name in Baazigar?",
-    options: ["Ajay Sharma", "Sunil", "Raj Aryan", "Arjun Sagar"],
-    answer: "Ajay Sharma",
+    question: "Which television series marked one of Shah Rukh Khan's earliest major acting appearances?",
+    options: ["Circus", "Fauji", "Wagle Ki Duniya", "Byomkesh Bakshi"],
+    answer: "Fauji",
   },
   {
-    question: "In Kabhi Haan Kabhi Naa, what is SRK's character called?",
-    options: ["Rahul", "Sunil", "Aman", "Vikram"],
-    answer: "Sunil",
+    question: "Which film marked Shah Rukh Khan's Bollywood film debut?",
+    options: ["Raju Ban Gaya Gentleman", "Chamatkar", "Deewana", "Dil Aashna Hai"],
+    answer: "Deewana",
   },
   {
-    question: "Which character does SRK portray in Darr?",
-    options: ["Devdas", "Rahul Mehra", "Raj Malhotra", "Karan"],
-    answer: "Rahul Mehra",
+    question: "What is Shah Rukh Khan's character name in Dilwale Dulhania Le Jayenge?",
+    options: ["Rahul Khanna", "Raj Malhotra", "Raj Aryan", "Vikram"],
+    answer: "Raj Malhotra",
   },
   {
-    question: "What is SRK's character name in Dil Se..?",
-    options: ["Amar", "Sameer", "Mohan", "Vijay"],
-    answer: "Amar",
+    question: "In Swades, what profession does Mohan Bhargava pursue?",
+    options: ["Army Officer", "Doctor", "NASA Project Manager", "Journalist"],
+    answer: "NASA Project Manager",
   },
   {
-    question: "In Pardes, what is the name of SRK's character?",
-    options: ["Arjun Sagar", "Raj Aryan", "Rahul Joshi", "Ajay"],
-    answer: "Arjun Sagar",
+    question: "Who directed the critically acclaimed film Chak De! India?",
+    options: ["Ashutosh Gowariker", "Shimit Amin", "Farah Khan", "Karan Johar"],
+    answer: "Shimit Amin",
   },
   {
-    question: "Which character does SRK play in Yes Boss?",
-    options: ["Rahul Joshi", "Sunil", "Devdas", "Kabir"],
-    answer: "Rahul Joshi",
+    question: "Which character does Shah Rukh Khan portray in Kal Ho Naa Ho?",
+    options: ["Aman Mathur", "Rohit Patel", "Rahul Khanna", "Aman Mehra"],
+    answer: "Aman Mathur",
   },
   {
-    question: "What is SRK's character name in Mohabbatein?",
-    options: ["Raj Aryan Malhotra", "Raj Mathur", "Raj Malhotra", "Rahul"],
-    answer: "Raj Aryan Malhotra",
+    question: "What is the name of Shah Rukh Khan's character in My Name Is Khan?",
+    options: ["Rizwan Khan", "Raees Alam", "Kabir Khan", "Mohan Bhargava"],
+    answer: "Rizwan Khan",
   },
   {
-    question: "In Devdas (2002), what is the full name of SRK's character?",
-    options: [
-      "Devdas Mukherjee",
-      "Devendra Singh",
-      "Dev Anand",
-      "Dev Pratap",
-    ],
-    answer: "Devdas Mukherjee",
+    question: "In the 2006 film Don, which two identities does Shah Rukh Khan portray?",
+    options: ["Don and Vijay", "Don and Roma", "Vijay and Jasjit", "Don and Malik"],
+    answer: "Don and Vijay",
   },
   {
-    question: "Which character does SRK portray in Deewana?",
-    options: ["Raja Sahai", "Ajay Sharma", "Sunil", "Vikram"],
-    answer: "Raja Sahai",
+    question: "Who directed the 2002 historical drama Devdas?",
+    options: ["Sanjay Leela Bhansali", "Yash Chopra", "Subhash Ghai", "Mani Ratnam"],
+    answer: "Sanjay Leela Bhansali",
   },
   {
-    question: "What is SRK's character name in Koyla?",
-    options: ["Shankar", "Max", "Kishan", "Charlie"],
-    answer: "Shankar",
+    question: "Which filmmaker directed Shah Rukh Khan's Jawan?",
+    options: ["Siddharth Anand", "Atlee", "Rajkumar Hirani", "Farah Khan"],
+    answer: "Atlee",
   },
 ];
 
@@ -90,69 +85,69 @@ const quizQuestions = [
 
 const moviePuzzles = [
   {
-    emoji: "👬 🏍️ ⚽",
-    hint: "Two brothers, a college rivalry and a football-loving gang.",
-    options: ["Josh", "Duplicate", "Asoka", "Billu"],
-    answer: "Josh",
+    emoji: "🚂 ❤️ 🇮🇳",
+    hint: "A young man travels across India and rediscovers his connection with his homeland.",
+    options: ["Swades", "Veer-Zaara", "Chennai Express", "Jab Harry Met Sejal"],
+    answer: "Swades",
   },
   {
-    emoji: "👥 🎭 🔄",
-    hint: "One man discovers that someone looks exactly like him.",
-    options: ["Duplicate", "Don 2", "Paheli", "Koyla"],
-    answer: "Duplicate",
+    emoji: "🏑 🇮🇳 🏆",
+    hint: "A disgraced former captain returns to lead a national women's team towards glory.",
+    options: ["Chak De! India", "Iqbal", "Lagaan", "Dhan Dhana Dhan Goal"],
+    answer: "Chak De! India",
   },
   {
-    emoji: "👑 ⚔️ 🏛️",
-    hint: "A historical epic inspired by the life of an Indian emperor.",
-    options: ["Asoka", "Devdas", "Ra.One", "Billu"],
-    answer: "Asoka",
+    emoji: "🎭 🔥 🕺",
+    hint: "A junior artist becomes entangled in a story of reincarnation, revenge and stardom.",
+    options: ["Om Shanti Om", "Billu", "Fan", "Duplicate"],
+    answer: "Om Shanti Om",
   },
   {
-    emoji: "🎖️ 🏫 🇮🇳",
-    hint: "An army officer goes undercover at a college.",
-    options: ["Main Hoon Na", "Josh", "Chalte Chalte", "Don 2"],
-    answer: "Main Hoon Na",
+    emoji: "🏔️ 💌 ❤️",
+    hint: "A cross-border romance unfolds through letters, sacrifice and a decades-long wait.",
+    options: ["Veer-Zaara", "Dil Se..", "Pardes", "Mohabbatein"],
+    answer: "Veer-Zaara",
   },
   {
-    emoji: "🚚 ❤️ 🛣️",
-    hint: "A transport business owner and a love story on the road.",
-    options: ["Chalte Chalte", "Paheli", "Asoka", "Duplicate"],
-    answer: "Chalte Chalte",
-  },
-  {
-    emoji: "👻 🏜️ 💍",
-    hint: "A mysterious spirit takes the place of a woman's missing husband.",
-    options: ["Paheli", "Billu", "Josh", "Ra.One"],
-    answer: "Paheli",
-  },
-  {
-    emoji: "🕴️ 🌍 💣",
-    hint: "An international criminal returns for another high-stakes mission.",
-    options: ["Don 2", "Koyla", "Asoka", "Main Hoon Na"],
-    answer: "Don 2",
+    emoji: "👨‍👩‍👦 🏡 💔",
+    hint: "A family drama explores separation, tradition and the meaning of coming home.",
+    options: [
+      "Kabhi Khushi Kabhie Gham",
+      "Kal Ho Naa Ho",
+      "Kabhi Alvida Naa Kehna",
+      "Hum Tumhare Hain Sanam",
+    ],
+    answer: "Kabhi Khushi Kabhie Gham",
   },
   {
     emoji: "🎮 🤖 ⚡",
-    hint: "A video-game character enters the real world.",
-    options: ["Ra.One", "Duplicate", "Billu", "Josh"],
+    hint: "A digital antagonist escapes a virtual world and threatens the real one.",
+    options: ["Ra.One", "Krrish", "Robot", "Happy New Year"],
     answer: "Ra.One",
   },
   {
-    emoji: "💈 🤝 ⭐",
-    hint: "A village barber reconnects with his superstar childhood friend.",
-    options: ["Billu", "Paheli", "Don 2", "Chalte Chalte"],
-    answer: "Billu",
+    emoji: "🕵️ 🏦 💎",
+    hint: "An international criminal mastermind plans an elaborate heist across Europe.",
+    options: ["Don 2", "Pathaan", "Jawan", "Raees"],
+    answer: "Don 2",
   },
   {
-    emoji: "🧳 🇪🇺 ❤️ ✈️",
-    hint: "A tour guide and a traveller meet during a European journey.",
-    options: [
-      "Jab Harry Met Sejal",
-      "Main Hoon Na",
-      "Asoka",
-      "Duplicate",
-    ],
-    answer: "Jab Harry Met Sejal",
+    emoji: "👨‍🦽 ✈️ 🌍",
+    hint: "A man living with a rare condition embarks on a journey to meet the woman he loves.",
+    options: ["My Name Is Khan", "Zero", "Swades", "Fan"],
+    answer: "My Name Is Khan",
+  },
+  {
+    emoji: "🧔 🪞 ⭐",
+    hint: "An obsessive fan's admiration for a superstar turns into a dangerous fixation.",
+    options: ["Fan", "Billu", "Duplicate", "Baazigar"],
+    answer: "Fan",
+  },
+  {
+    emoji: "🚂 💃 ❤️",
+    hint: "A journey on a train connects a businessman with a spirited young woman from Tamil Nadu.",
+    options: ["Chennai Express", "Dil Se..", "Jab Harry Met Sejal", "Raees"],
+    answer: "Chennai Express",
   },
 ];
 
@@ -162,59 +157,54 @@ const moviePuzzles = [
 
 const challengeQuestions = [
   {
-    question: "What is SRK's character name in Chak De! India?",
-    options: ["Kabir Khan", "Charlie", "Surinder Sahni", "Rizwan Khan"],
-    answer: "Kabir Khan",
+    question: "Which production company was co-founded by Shah Rukh Khan and Gauri Khan?",
+    options: ["Red Chillies Entertainment", "Dharma Productions", "Yash Raj Films", "Excel Entertainment"],
+    answer: "Red Chillies Entertainment",
   },
   {
-    question: "In Rab Ne Bana Di Jodi, what is the name of SRK's character?",
-    options: ["Surinder Sahni", "Rahul", "Gaurav", "Bauua Singh"],
-    answer: "Surinder Sahni",
+    question: "Who directed the romantic drama Veer-Zaara?",
+    options: ["Aditya Chopra", "Yash Chopra", "Karan Johar", "Sanjay Leela Bhansali"],
+    answer: "Yash Chopra",
   },
   {
-    question: "Which character does SRK play in My Name Is Khan?",
-    options: ["Rizwan Khan", "Raees Alam", "Kabir Khan", "Vikram"],
-    answer: "Rizwan Khan",
+    question: "What is the superhero alter ego of Shah Rukh Khan's character in Ra.One?",
+    options: ["G.One", "Ra.One", "Krrish", "Robot"],
+    answer: "G.One",
   },
   {
-    question: "What is SRK's character name in Chennai Express?",
-    options: ["Rahul Mithaiwala", "Charlie", "Don", "Raj Aryan"],
-    answer: "Rahul Mithaiwala",
+    question: "Which film features Shah Rukh Khan as a man named Bauua Singh?",
+    options: ["Zero", "Fan", "Jab Harry Met Sejal", "Raees"],
+    answer: "Zero",
   },
   {
-    question: "In Happy New Year, what is SRK's character called?",
-    options: ["Charlie", "Gaurav", "Shekhar", "Pathaan"],
-    answer: "Charlie",
+    question: "Who directed the 2007 reincarnation drama Om Shanti Om?",
+    options: ["Farah Khan", "Zoya Akhtar", "Gauri Shinde", "Kiran Rao"],
+    answer: "Farah Khan",
   },
   {
-    question: "Who does SRK portray in Fan?",
-    options: ["Gaurav Chandna", "Kabir Khan", "Rizwan Khan", "Raees Alam"],
-    answer: "Gaurav Chandna",
+    question: "Which film features Shah Rukh Khan as a hockey coach named Kabir Khan?",
+    options: ["Chak De! India", "Darr", "Swades", "Jawan"],
+    answer: "Chak De! India",
   },
   {
-    question: "What is SRK's character name in Raees?",
-    options: ["Raees Alam", "Azad", "Vikram", "Surinder"],
+    question: "What is Shah Rukh Khan's character name in Raees?",
+    options: ["Raees Alam", "Samar", "Vijay", "Charlie"],
     answer: "Raees Alam",
   },
   {
-    question: "In Zero, what is the name of SRK's character?",
-    options: ["Bauua Singh", "Charlie", "Rahul", "Gaurav"],
-    answer: "Bauua Singh",
+    question: "Which filmmaker directed the 2023 film Dunki?",
+    options: ["Rajkumar Hirani", "Atlee", "Siddharth Anand", "Imtiaz Ali"],
+    answer: "Rajkumar Hirani",
   },
   {
-    question: "Which filmmaker directed Pathaan?",
-    options: [
-      "Siddharth Anand",
-      "Atlee",
-      "Farah Khan",
-      "Rajkumar Hirani",
-    ],
+    question: "In Kabhi Khushi Kabhie Gham, what is Rahul's relationship to Yash Raichand?",
+    options: ["Adopted son", "Younger brother", "Nephew", "Business partner"],
+    answer: "Adopted son",
+  },
+  {
+    question: "Which director collaborated with Shah Rukh Khan on Pathaan?",
+    options: ["Siddharth Anand", "Atlee", "Farah Khan", "Anand L. Rai"],
     answer: "Siddharth Anand",
-  },
-  {
-    question: "Who directed Jawan?",
-    options: ["Atlee", "Siddharth Anand", "Kabir Khan", "Rohit Shetty"],
-    answer: "Atlee",
   },
 ];
 
@@ -228,7 +218,7 @@ const games = [
     number: "01",
     title: "SRK TRIVIA",
     description:
-      "10 questions on characters, films and iconic performances.",
+      "Test your knowledge of iconic characters, films, directors and cinematic milestones.",
     icon: Brain,
     label: "FILM KNOWLEDGE",
     count: "10 QUESTIONS",
@@ -238,7 +228,7 @@ const games = [
     number: "02",
     title: "GUESS THE MOVIE",
     description:
-      "Decode movie titles through visual clues and emojis.",
+      "Decode iconic movie titles through visual clues and cinematic hints.",
     icon: Film,
     label: "MOVIE PUZZLE",
     count: "10 PUZZLES",
@@ -248,7 +238,7 @@ const games = [
     number: "03",
     title: "SPEED ROUND",
     description:
-      "Answer 10 rapid-fire questions before time runs out.",
+      "Take on 10 rapid-fire questions and prove your knowledge against the clock.",
     icon: Zap,
     label: "60-SECOND MODE",
     count: "60 SECONDS",
@@ -292,7 +282,9 @@ function GameZone() {
     }));
   };
 
-  /* START GAME */
+  /* =====================================
+     START GAME
+  ===================================== */
 
   const startGame = (game) => {
     setActiveGame(game);
@@ -404,9 +396,11 @@ function GameZone() {
     if (!challengeActive) return;
 
     const current = challengeQuestions[challengeIndex];
+
     if (!current) return;
 
     const isCorrect = option === current.answer;
+
     const nextScore = challengeScore + (isCorrect ? 1 : 0);
     const nextIndex = challengeIndex + 1;
 
@@ -420,7 +414,9 @@ function GameZone() {
     }
   };
 
-  /* CURRENT QUESTIONS */
+  /* =====================================
+     CURRENT QUESTIONS
+  ===================================== */
 
   const currentQuiz = quizQuestions[quizIndex];
   const currentMovie = moviePuzzles[movieIndex];
@@ -486,7 +482,9 @@ function GameZone() {
         <Trophy size={44} />
       </div>
 
-      <span className="result-eyebrow">CHALLENGE COMPLETED</span>
+      <span className="result-eyebrow">
+        CHALLENGE COMPLETED
+      </span>
 
       <h3>{title}</h3>
 
@@ -504,12 +502,18 @@ function GameZone() {
       </p>
 
       <div className="result-actions">
-        <button className="arena-primary-btn" onClick={onReplay}>
+        <button
+          className="arena-primary-btn"
+          onClick={onReplay}
+        >
           <RotateCcw size={17} />
           PLAY AGAIN
         </button>
 
-        <button className="arena-secondary-btn" onClick={backToArena}>
+        <button
+          className="arena-secondary-btn"
+          onClick={backToArena}
+        >
           <Home size={17} />
           ARENA HOME
         </button>
@@ -517,8 +521,12 @@ function GameZone() {
     </motion.div>
   );
 
+  /* =====================================
+     MAIN RENDER
+  ===================================== */
+
   return (
-  <section className="game-zone section-padding" id="game-zone">
+    <section className="game-zone section-padding" id="game-zone">
       <div className="game-container">
 
         {/* SECTION HEADING */}
@@ -554,6 +562,7 @@ function GameZone() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
             >
+
               {/* WELCOME PANEL */}
 
               <div className="arena-welcome">
@@ -563,6 +572,7 @@ function GameZone() {
 
                 <div>
                   <span>WELCOME TO THE FAN ARENA</span>
+
                   <h3>THE SPOTLIGHT IS YOURS.</h3>
 
                   <p>
@@ -681,6 +691,7 @@ function GameZone() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
             >
+
               <button
                 className="arena-back-btn"
                 onClick={backToArena}
@@ -898,8 +909,10 @@ function GameZone() {
                         <div>
                           <span>QUESTION</span>
                           <strong>
-                            {challengeIndex + 1}/
-                            {challengeQuestions.length}
+                            {Math.min(
+                              challengeIndex + 1,
+                              challengeQuestions.length
+                            )}/{challengeQuestions.length}
                           </strong>
                         </div>
                       </div>
@@ -915,10 +928,10 @@ function GameZone() {
                       <div className="arena-question">
                         <span>QUICK FIRE QUESTION</span>
 
-                        <h3>{currentChallenge.question}</h3>
+                        <h3>{currentChallenge?.question}</h3>
                       </div>
 
-                      {renderOptions(
+                      {currentChallenge && renderOptions(
                         currentChallenge.options,
                         null,
                         currentChallenge.answer,

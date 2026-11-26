@@ -1,53 +1,54 @@
-
-/* =========================================
-   KING CINEMATIC SCROLL PROGRESS
-========================================= */
-
 .king-scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 10001;
   width: 100%;
+  height: 3px;
+  z-index: 99999;
   pointer-events: none;
 }
 
 .scroll-progress-track {
   width: 100%;
-  height: 3px;
-  overflow: hidden;
+  height: 100%;
   background: rgba(255, 255, 255, 0.055);
+  overflow: hidden;
 }
 
 .scroll-progress-fill {
   position: relative;
   height: 100%;
+  width: 0%;
   background: linear-gradient(
     90deg,
-    #720b19 0%,
-    #d7192d 55%,
-    #ff6575 100%
+    #650b15 0%,
+    #bd182b 45%,
+    #ff5263 100%
   );
   box-shadow:
-    0 0 8px rgba(215, 25, 45, 0.8),
-    0 0 18px rgba(215, 25, 45, 0.4);
-  transition: width 0.12s linear;
+    0 0 6px rgba(220, 25, 48, 0.75),
+    0 0 14px rgba(220, 25, 48, 0.4);
+  transition: width 100ms linear;
+  border-radius: 0 5px 5px 0;
 }
 
 .scroll-progress-fill::after {
   content: "";
   position: absolute;
-  top: -3px;
+  top: 0;
   right: 0;
   width: 35px;
-  height: 9px;
-  border-radius: 50%;
-  background: #ff5265;
-  filter: blur(7px);
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.85)
+  );
+  filter: blur(2px);
 }
 
-@media (max-width: 768px) {
-  .scroll-progress-track {
+@media (max-width: 600px) {
+  .king-scroll-progress {
     height: 2px;
   }
 }

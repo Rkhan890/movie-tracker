@@ -6,6 +6,7 @@ import {
   Play,
   ExternalLink,
   X,
+  ArrowUpRight,
 } from "lucide-react";
 
 import { FaYoutube, FaXTwitter } from "react-icons/fa6";
@@ -13,20 +14,33 @@ import { FaYoutube, FaXTwitter } from "react-icons/fa6";
 import videos from "../data/videos";
 import "./YouTubeTracker.css";
 
+const reveal = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 function YouTubeTracker() {
   const [activeVideo, setActiveVideo] = useState(null);
 
   useEffect(() => {
     if (!activeVideo) return;
 
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setActiveVideo(null);
       }
     };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
 
     window.addEventListener("keydown", handleKeyDown);
 
@@ -47,28 +61,35 @@ function YouTubeTracker() {
     >
       <div className="youtube-container">
 
-        {/* SECTION HEADER */}
-        <motion.div
+        {/* HEADER */}
+        <motion.header
           className="youtube-header"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7 }}
         >
           <div className="youtube-heading-content">
 
-            <span className="section-eyebrow">
-              <FaYoutube size={19} />
-              KING | OFFICIAL VIDEO UPDATES
-            </span>
+            <div className="youtube-eyebrow">
+              <span className="youtube-eyebrow-line" />
+
+              <FaYoutube />
+
+              <span>KING / VIDEO INTELLIGENCE</span>
+
+              <span className="youtube-live-dot" />
+            </div>
 
             <h2 className="youtube-title">
-              VIDEO <span>UPDATES</span>
+              THE <span>VIDEO</span>
+              <br />
+              ARCHIVE
             </h2>
 
             <p className="youtube-description">
-              Title reveals, promotional videos and the latest releases
-              surrounding Shah Rukh Khan's KING.
+              Every reveal. Every announcement. Every glimpse
+              into the world of KING — collected in one place.
             </p>
 
             <div className="youtube-social-links">
@@ -93,28 +114,38 @@ function YouTubeTracker() {
                 <FaXTwitter />
               </a>
 
+              <span className="social-divider" />
+
+              <span className="social-caption">
+                FOLLOW THE JOURNEY
+              </span>
+
             </div>
           </div>
 
-          <a
+          <motion.a
             href="https://www.youtube.com/@RedChilliesEntertainment"
             target="_blank"
             rel="noopener noreferrer"
             className="youtube-channel-btn"
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.97 }}
           >
-            <FaYoutube size={20} />
-            RED CHILLIES CHANNEL
-            <ExternalLink size={14} />
-          </a>
-        </motion.div>
+            <FaYoutube />
+
+            <span>RED CHILLIES CHANNEL</span>
+
+            <ArrowUpRight />
+          </motion.a>
+        </motion.header>
 
         {/* FEATURED VIDEO */}
-        <motion.div
+        <motion.article
           className="video-featured"
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.8 }}
         >
           <div className="featured-video-image">
 
@@ -123,6 +154,7 @@ function YouTubeTracker() {
               alt={featuredVideo.title}
               onError={(event) => {
                 event.currentTarget.onerror = null;
+
                 event.currentTarget.src =
                   `https://img.youtube.com/vi/${featuredVideo.id}/hqdefault.jpg`;
               }}
@@ -130,69 +162,132 @@ function YouTubeTracker() {
 
             <div className="featured-image-overlay" />
 
-            <button
+            <div className="featured-image-vignette" />
+
+            <div className="featured-image-top">
+              <span className="featured-badge">
+                <span className="featured-badge-dot" />
+                FEATURED TRANSMISSION
+              </span>
+
+              <span className="featured-image-index">
+                01 / {String(videos.length).padStart(2, "0")}
+              </span>
+            </div>
+
+            <motion.button
               className="featured-play"
               onClick={() => setActiveVideo(featuredVideo)}
               aria-label={`Play ${featuredVideo.title}`}
+              whileHover={{ scale: 1.12 }}
+              whileTap={{ scale: 0.92 }}
             >
+              <span className="play-pulse" />
+
               <Play fill="currentColor" size={27} />
-            </button>
+            </motion.button>
 
-            <span className="featured-badge">
-              EDITOR'S PICK
-            </span>
+            <div className="featured-image-caption">
+              <span>THE WORLD OF</span>
 
-            <span className="featured-image-caption">
-              FROM THE WORLD OF KING
-            </span>
+              <strong>KING</strong>
+            </div>
+
+            <div className="featured-image-bottom">
+              <span>OFFICIAL VIDEO</span>
+
+              <span className="featured-video-indicator">
+                <span />
+                READY TO PLAY
+              </span>
+            </div>
 
           </div>
 
           <div className="featured-content">
 
-            <span className="video-category">
-              {featuredVideo.category}
-            </span>
+            <div className="featured-content-top">
+              <span className="video-category">
+                {featuredVideo.category}
+              </span>
+
+              <span className="featured-content-number">
+                FEATURED / 001
+              </span>
+            </div>
 
             <h3>{featuredVideo.title}</h3>
 
             <p>{featuredVideo.description}</p>
 
             <div className="featured-video-meta">
-              <span>
-                <FaYoutube size={15} />
-                KING VIDEO COLLECTION
-              </span>
+              <FaYoutube />
+
+              <span>OFFICIAL KING COLLECTION</span>
             </div>
 
-            <button
+            <div className="featured-content-divider" />
+
+            <motion.button
               className="watch-featured-btn"
               onClick={() => setActiveVideo(featuredVideo)}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.97 }}
             >
-              <Play size={17} fill="currentColor" />
-              PLAY VIDEO
-              <ExternalLink size={15} />
-            </button>
+              <span className="watch-btn-icon">
+                <Play fill="currentColor" size={15} />
+              </span>
+
+              <span>WATCH FEATURED VIDEO</span>
+
+              <ArrowUpRight />
+            </motion.button>
+
+            <div className="featured-bottom-note">
+              <span>RED CHILLIES ENTERTAINMENT</span>
+
+              <span>RCE / KING</span>
+            </div>
 
           </div>
-        </motion.div>
+        </motion.article>
 
-        {/* VIDEO LIST HEADER */}
-        <div className="video-list-header">
+        {/* ARCHIVE HEADER */}
+        <motion.div
+          className="video-list-header"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <div className="video-list-heading">
 
-          <div>
-            <span className="video-list-eyebrow">
-              FILM PROMOTION & ANNOUNCEMENTS
+            <div className="video-list-eyebrow">
+              <span className="video-list-line" />
+
+              PROMOTIONAL DATABASE
+            </div>
+
+            <h3>
+              VIDEO <span>ARCHIVE</span>
+            </h3>
+
+            <p>
+              A chronological collection of official
+              announcements and promotional content.
+            </p>
+          </div>
+
+          <div className="video-count-box">
+            <span className="video-count-label">TOTAL RECORDS</span>
+
+            <span className="video-count">
+              {String(videos.length).padStart(2, "0")}
             </span>
 
-            <h3>VIDEO ARCHIVE</h3>
+            <span className="video-count-suffix">VIDEOS</span>
           </div>
-
-          <span className="video-count">
-            {videos.length} VIDEOS
-          </span>
-
-        </div>
+        </motion.div>
 
         {/* VIDEO GRID */}
         <div className="video-grid">
@@ -201,12 +296,12 @@ function YouTubeTracker() {
             <motion.article
               key={video.id}
               className="video-card"
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              variants={reveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.12 }}
               transition={{
-                duration: 0.65,
-                delay: index * 0.12
+                delay: Math.min(index * 0.08, 0.32),
               }}
             >
               <div className="video-thumbnail">
@@ -217,6 +312,7 @@ function YouTubeTracker() {
                   loading="lazy"
                   onError={(event) => {
                     event.currentTarget.onerror = null;
+
                     event.currentTarget.src =
                       `https://img.youtube.com/vi/${video.id}/mqdefault.jpg`;
                   }}
@@ -224,45 +320,104 @@ function YouTubeTracker() {
 
                 <div className="video-thumbnail-overlay" />
 
-                <button
+                <div className="video-card-top">
+                  <span className="video-card-category">
+                    {video.category}
+                  </span>
+
+                  <span className="video-number">
+                    {String(index + 2).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <motion.button
                   className="video-play-btn"
                   onClick={() => setActiveVideo(video)}
                   aria-label={`Play ${video.title}`}
+                  whileHover={{ scale: 1.12 }}
+                  whileTap={{ scale: 0.9 }}
                 >
-                  <Play fill="currentColor" size={20} />
-                </button>
+                  <Play fill="currentColor" size={19} />
+                </motion.button>
 
-                <span className="video-number">
-                  {String(index + 2).padStart(2, "0")}
-                </span>
+                <div className="thumbnail-bottom">
+                  <span> KING / ARCHIVE</span>
+
+                  <span className="thumbnail-play-label">
+                    <Play size={10} fill="currentColor" />
+                    PLAY
+                  </span>
+                </div>
 
               </div>
 
               <div className="video-card-content">
 
-                <span className="video-category">
-                  {video.category}
-                </span>
+                <div className="video-card-title-row">
 
-                <h4>{video.title}</h4>
+                  <div className="video-card-title-wrap">
+                    <h4>{video.title}</h4>
 
-                {video.subtitle && <h5>{video.subtitle}</h5>}
+                    {video.subtitle && (
+                      <h5>{video.subtitle}</h5>
+                    )}
+                  </div>
+
+                  <span className="video-card-arrow">
+                    <ArrowUpRight size={17} />
+                  </span>
+
+                </div>
 
                 <p>{video.description}</p>
 
-                <button
-                  className="video-watch-link"
-                  onClick={() => setActiveVideo(video)}
-                >
-                  PLAY VIDEO
-                  <ExternalLink size={14} />
-                </button>
+                <div className="video-card-footer">
+
+                  <span className="video-card-source">
+                    <FaYoutube />
+
+                    OFFICIAL VIDEO
+                  </span>
+
+                  <button
+                    className="video-watch-link"
+                    onClick={() => setActiveVideo(video)}
+                  >
+                    WATCH
+
+                    <span>
+                      <Play size={11} fill="currentColor" />
+                    </span>
+                  </button>
+
+                </div>
 
               </div>
             </motion.article>
           ))}
 
         </div>
+
+        {/* ARCHIVE FOOTER */}
+        <motion.div
+          className="youtube-archive-footer"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          <span className="archive-footer-line" />
+
+          <span>
+            END OF CURRENT ARCHIVE
+          </span>
+
+          <span className="archive-footer-count">
+            RCE / {String(videos.length).padStart(2, "0")}
+          </span>
+
+          <span className="archive-footer-line" />
+        </motion.div>
 
         {/* VIDEO MODAL */}
         <AnimatePresence>
@@ -273,27 +428,51 @@ function YouTubeTracker() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveVideo(null)}
-              role="presentation"
             >
               <motion.div
                 className="video-modal-content"
-                initial={{ opacity: 0, scale: 0.92, y: 25 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94, y: 15 }}
-                transition={{ duration: 0.25 }}
+                initial={{
+                  opacity: 0,
+                  scale: 0.94,
+                  y: 30,
+                }}
+                animate={{
+                  opacity: 1,
+                  scale: 1,
+                  y: 0,
+                }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.96,
+                  y: 20,
+                }}
+                transition={{
+                  duration: 0.35,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 onClick={(event) => event.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
                 aria-label={activeVideo.title}
               >
 
-                <button
-                  className="video-modal-close"
-                  onClick={() => setActiveVideo(null)}
-                  aria-label="Close video"
-                >
-                  <X size={22} />
-                </button>
+                <div className="video-modal-topbar">
+
+                  <div className="modal-brand">
+                    <FaYoutube />
+
+                    <span>KING / VIDEO PLAYER</span>
+                  </div>
+
+                  <button
+                    className="video-modal-close"
+                    onClick={() => setActiveVideo(null)}
+                    aria-label="Close video"
+                  >
+                    <X size={20} />
+                  </button>
+
+                </div>
 
                 <div className="video-player-wrapper">
                   <iframe
@@ -307,16 +486,27 @@ function YouTubeTracker() {
 
                 <div className="modal-video-info">
 
-                  <span>{activeVideo.category}</span>
+                  <div className="modal-video-category">
+                    <span className="modal-category-dot" />
+
+                    {activeVideo.category}
+                  </div>
 
                   <h3>
                     {activeVideo.title}
+
                     {activeVideo.subtitle
                       ? ` — ${activeVideo.subtitle}`
                       : ""}
                   </h3>
 
                   <p>{activeVideo.description}</p>
+
+                  <div className="modal-video-footer">
+                    <span>RED CHILLIES ENTERTAINMENT</span>
+
+                    <span> KING / OFFICIAL</span>
+                  </div>
 
                 </div>
 

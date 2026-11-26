@@ -1,23 +1,81 @@
+/* ================================
+   ROOT
+================================ */
 
 #root {
   width: 100%;
   min-height: 100vh;
+  overflow-x: clip;
 }
+
+html {
+  width: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* ================================
+   APP CONTAINER
+================================ */
 
 .app-container {
-  width: 100%;
-  min-height: 100vh;
   position: relative;
   isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  overflow: clip;
 }
 
+/* ================================
+   GLOBAL SECTION SPACING
+================================ */
+
 .section-padding {
+  position: relative;
   width: 100%;
-  padding: 80px 6%;
+  padding: 100px 6%;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1024px) {
+  .section-padding {
+    padding: 85px 5%;
+  }
 }
 
 @media (max-width: 768px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  .section-padding {
+    padding: 65px 5%;
+  }
+}
+
+@media (max-width: 480px) {
   .section-padding {
     padding: 55px 5%;
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
